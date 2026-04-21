@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>💍 สุ่มคู่หมั้นแกงส้ม | The Wedding Roulette</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Kanit', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fbe9f0 0%, #ffe4d6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* พื้นหลังลายหัวใจ */
+    body::before {
+      content: "❤️ 🎲 💒 🎰 💍";
+      position: absolute;
+      top: 10px;
+      left: 0;
+      width: 100%;
+      font-size: 40px;
+      opacity: 0.1;
+      text-align: center;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    #app {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 248, 245, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      box-shadow: 0 30px 50px rgba(201, 88, 128, 0.25), 0 10px 20px rgba(0,0,0,0.1);
+      padding: 24px 28px 32px;
+      border: 2px solid #ffe0d4;
+      transition: all 0.3s;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #b3405a;
+      text-shadow: 3px 3px 0 #ffdbd0;
+      letter-spacing: -0.5px;
+    }
+
+    h1 i {
+      font-size: 2rem;
+      color: #d95f76;
+    }
+
+    .user-greeting {
+      background: white;
+      padding: 8px 20px;
+      border-radius: 60px;
+      box-shadow: inset 0 0 0 1px #ffe1d9, 0 6px 0 #d49b9b;
+      font-weight: 600;
+      color: #7a3e4f;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn-icon {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #b5586b;
+      padding: 5px 8px;
+      border-radius: 30px;
+      transition: 0.2s;
+    }
+
+    .btn-icon:hover {
+      background: #ffd9d0;
+      color: #9f2e4b;
+    }
+
+    .btn {
+      background: #fde3db;
+      border: none;
+      border-radius: 60px;
+      padding: 10px 22px;
+      font-weight: bold;
+      color: #632c3c;
+      border-bottom: 4px solid #cf9a9a;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #ff8a9f;
+      color: white;
+      border-bottom-color: #b24c66;
+      box-shadow: 0 8px 0 #882d44, 0 4px 8px rgba(220, 60, 100, 0.2);
+    }
+
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 #882d44, 0 4px 8px rgba(220, 60, 100, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f3a6b6;
+      border-bottom: 5px solid #d87f95;
+      color: #5e3643;
+    }
+
+    .card {
+      background: #fffbf9;
+      border-radius: 36px;
+      padding: 26px 24px;
+      box-shadow: inset 0 0 0 1px #ffe9e2, 0 15px 25px -8px rgba(170, 70, 100, 0.2);
+      margin-bottom: 24px;
+    }
+
+    /* ฟอร์ม */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #7f4759;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 18px;
+      border: 2px solid #fad2cb;
+      border-radius: 40px;
+      font-size: 1rem;
+      background: white;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    input:focus {
+      border-color: #f47b98;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .game-area {
+      text-align: center;
+    }
+
+    .slot-machine {
+      background: #ffeae4;
+      border-radius: 80px;
+      padding: 25px 15px;
+      margin: 20px 0;
+      border: 3px dashed #e58e9e;
+    }
+
+    .result-name {
+      font-size: 5.5rem;
+      font-weight: 800;
+      color: #ad3755;
+      text-shadow: 5px 5px 0 #ffcfc2;
+      letter-spacing: 4px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .kangsom-heart {
+      font-size: 1.8rem;
+      margin-top: 10px;
+      color: #ba546b;
+    }
+
+    /* admin panel */
+    .admin-percent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .percent-item {
+      background: #ffece5;
+      border-radius: 30px;
+      padding: 12px 12px 16px;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px #ffdbd2;
+    }
+
+    .percent-item label {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .percent-item input {
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .total-percent {
+      font-size: 1.3rem;
+      margin: 10px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .tab-btn {
+      background: #fadad1;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 24px;
+      font-weight: bold;
+      color: #613b48;
+      border-bottom: 4px solid #cf8e96;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #d95f76;
+      color: white;
+      border-bottom-color: #973f57;
+    }
+
+    .error-message {
+      color: #c0394b;
+      background: #ffe6e9;
+      padding: 12px 18px;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+
+    .success {
+      color: #1e7a5e;
+      background: #ddf4eb;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      #app { padding: 16px; }
+      h1 { font-size: 1.7rem; }
+      .result-name { font-size: 3.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- ส่วนหัว -->
+  <div class="header">
+    <h1>
+      <i class="fas fa-ring"></i> 
+      วิวาห์แกงส้ม
+      <i class="fas fa-dice-d20"></i>
+    </h1>
+    <div id="authSection">
+      <!-- จะถูกเติมด้วย js -->
+    </div>
+  </div>
+
+  <!-- เนื้อหาหลัก (เปลี่ยนตามสถานะ) -->
+  <div id="mainContent" class="card">
+    <!-- ไดนามิก -->
+  </div>
+
+  <!-- ส่วนแสดงข้อความแจ้งเตือน -->
+  <div id="messageBox" style="min-height: 50px;"></div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- ข้อมูลเริ่มต้น ----------
+    const DEFAULT_NAMES = [
+      "นิว", "เสือภู", "โต", "บอส", "ชิ", "ต้า", "มาร์ค", "เพชร", "ภีม", 
+      "เต็งต้วยกล้วยเต็มถัง", "มิล", "โอม", "โชค"
+    ];
+    
+    // admin เริ่มต้น (username: admin, password: admin123)
+    const ADMIN_CRED = { username: "admin", password: "admin123" };
+
+    // เก็บข้อมูลผู้ใช้ และเปอร์เซ็นต์
+    let users = [];                // { username, password }
+    let currentUser = null;        // string username หรือ null
+    let isAdmin = false;
+    
+    // ค่าเปอร์เซ็นต์ (จะถูกโหลดจาก localStorage)
+    let percentMap = new Map();    // key: ชื่อ, value: ตัวเลข
+    
+    // ---------- เริ่มต้นระบบ ----------
+    function initData() {
+      // โหลด users
+      const storedUsers = localStorage.getItem('kangsom_users');
+      if (storedUsers) {
+        try { users = JSON.parse(storedUsers); } catch(e){ users = []; }
+      }
+      // ถ้ายังไม่มี admin ใน users (อาจจะมี admin จริง แต่เก็บไว้ตรวจสอบ)
+      
+      // โหลด percent
+      const storedPercent = localStorage.getItem('kangsom_percents');
+      if (storedPercent) {
+        try {
+          const obj = JSON.parse(storedPercent);
+          percentMap = new Map(Object.entries(obj));
+        } catch(e){ setDefaultPercents(); }
+      } else {
+        setDefaultPercents();
+      }
+      
+      // ตรวจสอบให้แน่ใจว่าทุกชื่อมีใน percentMap
+      DEFAULT_NAMES.forEach(name => {
+        if (!percentMap.has(name)) percentMap.set(name, 8); // default
+      });
+      savePercentsToStorage();
+    }
+    
+    function setDefaultPercents() {
+      percentMap.clear();
+      // ให้แต่ละชื่อมีค่าเริ่มต้น ~7-8% (รวม ~100)
+      const base = Math.floor(100 / DEFAULT_NAMES.length);
+      let sum = 0;
+      DEFAULT_NAMES.forEach((name, idx) => {
+        let val = base;
+        if (idx === DEFAULT_NAMES.length - 1) val = 100 - sum; // ปัดเศษ
+        else sum += val;
+        percentMap.set(name, val);
+      });
+      // ตรวจ sum = 100
+      let total = [...percentMap.values()].reduce((a,b)=>a+b,0);
+      if (total !== 100) {
+        // ปรับแต่งเล็กน้อย
+        let diff = 100 - total;
+        let first = DEFAULT_NAMES[0];
+        percentMap.set(first, percentMap.get(first) + diff);
+      }
+      savePercentsToStorage();
+    }
+    
+    function savePercentsToStorage() {
+      const obj = Object.fromEntries(percentMap);
+      localStorage.setItem('kangsom_percents', JSON.stringify(obj));
+    }
+    
+    function saveUsersToStorage() {
+      localStorage.setItem('kangsom_users', JSON.stringify(users));
+    }
+    
+    // ฟังก์ชันสุ่มตามเปอร์เซ็นต์
+    function spinWedding() {
+      const entries = Array.from(percentMap.entries());
+      const total = entries.reduce((sum, [, val]) => sum + val, 0);
+      if (total <= 0) return "⚠️ ไม่มีข้อมูล";
+      let rand = Math.random() * total;
+      let cumulative = 0;
+      for (let [name, weight] of entries) {
+        cumulative += weight;
+        if (rand < cumulative) return name;
+      }
+      return entries[0][0]; // fallback
+    }
+    
+    // ---------- UI Render ----------
+    const app = document.getElementById('app');
+    const authSection = document.getElementById('authSection');
+    const mainContent = document.getElementById('mainContent');
+    const messageBox = document.getElementById('messageBox');
+    
+    function showMessage(msg, isSuccess = true) {
+      messageBox.innerHTML = `<div class="${isSuccess ? 'success' : 'error-message'}" style="padding: 12px 18px; border-radius: 40px;">${msg}</div>`;
+      if(isSuccess) setTimeout(() => { if(messageBox) messageBox.innerHTML = ''; }, 3000);
+    }
+    
+    function clearMessage() { messageBox.innerHTML = ''; }
+    
+    // render ทั้งหน้าตามสถานะ
+    function renderAll() {
+      renderAuthUI();
+      renderMainContent();
+    }
+    
+    function renderAuthUI() {
+      if (currentUser) {
+        const isAdminUser = (currentUser === ADMIN_CRED.username);
+        authSection.innerHTML = `
+          <div class="user-greeting">
+            <span><i class="fas fa-user-circle"></i> ${currentUser} ${isAdminUser ? '👑' : ''}</span>
+            <button class="btn-icon" id="logoutBtn" title="ออกจากระบบ"><i class="fas fa-sign-out-alt"></i></button>
+          </div>
+        `;
+        document.getElementById('logoutBtn')?.addEventListener('click', logout);
+      } else {
+        authSection.innerHTML = `
+          <div class="flex-row">
+            <button class="btn btn-outline" id="showLoginBtn"><i class="fas fa-key"></i> เข้าสู่ระบบ</button>
+            <button class="btn btn-primary" id="showRegisterBtn"><i class="fas fa-user-plus"></i> สมัครสมาชิก</button>
+          </div>
+        `;
+        document.getElementById('showLoginBtn')?.addEventListener('click', ()=> switchTab('login'));
+        document.getElementById('showRegisterBtn')?.addEventListener('click', ()=> switchTab('register'));
+      }
+    }
+    
+    function switchTab(tab) {
+      if (tab === 'login') renderLoginForm();
+      else if (tab === 'register') renderRegisterForm();
+    }
+    
+    function renderLoginForm() {
+      mainContent.innerHTML = `
+        <h2 style="margin-bottom: 20px; color:#a53f5a;"><i class="fas fa-heart"></i> เข้าสู่ระบบ</h2>
+        <div class="form-group">
+          <label>👤 ชื่อผู้ใช้</label>
+          <input type="text" id="loginUsername" placeholder="username">
+        </div>
+        <div class="form-group">
+          <label>🔒 รหัสผ่าน</label>
+          <input type="password" id="loginPassword" placeholder="********">
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-primary" id="loginSubmitBtn">เข้าสู่ระบบ</button>
+          <button class="btn btn-outline" id="backToHomeBtn">← กลับ</button>
+        </div>
+        <p style="margin-top:15px;">ยังไม่มีบัญชี? <a href="#" id="switchToRegisterLink">สมัครสมาชิก</a></p>
+      `;
+      document.getElementById('loginSubmitBtn').addEventListener('click', handleLogin);
+      document.getElementById('backToHomeBtn').addEventListener('click', ()=>{
+        if(currentUser) renderGameOrAdmin(); else renderWelcome();
+      });
+      document.getElementById('switchToRegisterLink').addEventListener('click', (e)=>{
+        e.preventDefault(); renderRegisterForm();
+      });
+    }
+    
+    function renderRegisterForm() {
+      mainContent.innerHTML = `
+        <h2 style="margin-bottom: 20px; color:#a53f5a;"><i class="fas fa-user-plus"></i> สมัครสมาชิก</h2>
+        <div class="form-group">
+          <label>👤 ชื่อผู้ใช้</label>
+          <input type="text" id="regUsername" placeholder="username">
+        </div>
+        <div class="form-group">
+          <label>🔒 รหัสผ่าน</label>
+          <input type="password" id="regPassword" placeholder="อย่างน้อย 4 ตัว">
+        </div>
+        <div class="form-group">
+          <label>🔒 ยืนยันรหัสผ่าน</label>
+          <input type="password" id="regConfirm" placeholder="********">
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-primary" id="registerSubmitBtn">สมัครสมาชิก</button>
+          <button class="btn btn-outline" id="backToHomeBtn2">← กลับ</button>
+        </div>
+        <p style="margin-top:15px;">มีบัญชีแล้ว? <a href="#" id="switchToLoginLink">เข้าสู่ระบบ</a></p>
+      `;
+      document.getElementById('registerSubmitBtn').addEventListener('click', handleRegister);
+      document.getElementById('backToHomeBtn2').addEventListener('click', ()=>{
+        if(currentUser) renderGameOrAdmin(); else renderWelcome();
+      });
+      document.getElementById('switchToLoginLink').addEventListener('click', (e)=>{
+        e.preventDefault(); renderLoginForm();
+      });
+    }
+    
+    function handleLogin() {
+      const username = document.getElementById('loginUsername')?.value.trim();
+      const password = document.getElementById('loginPassword')?.value;
+      if (!username || !password) return showMessage('กรุณากรอกข้อมูลให้ครบ', false);
+      
+      // เช็ค admin
+      if (username === ADMIN_CRED.username && password === ADMIN_CRED.password) {
+        currentUser = username;
+        isAdmin = true;
+        showMessage('👑 ยินดีต้อนรับแอดมิน', true);
+        renderAll();
+        renderAdminPanel();
+        return;
+      }
+      
+      // เช็คผู้ใช้ทั่วไป
+      const user = users.find(u => u.username === username && u.password === password);
+      if (user) {
+        currentUser = username;
+        isAdmin = false;
+        showMessage(`❤️ ยินดีต้อนรับ ${username}`, true);
+        renderAll();
+        renderGamePanel();
+      } else {
+        showMessage('❌ ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', false);
+      }
+    }
+    
+    function handleRegister() {
+      const username = document.getElementById('regUsername')?.value.trim();
+      const pass = document.getElementById('regPassword')?.value;
+      const confirm = document.getElementById('regConfirm')?.value;
+      if (!username || !pass) return showMessage('กรุณากรอกข้อมูล', false);
+      if (pass !== confirm) return showMessage('รหัสผ่านไม่ตรงกัน', false);
+      if (pass.length < 4) return showMessage('รหัสผ่านต้องอย่างน้อย 4 ตัว', false);
+      if (username === ADMIN_CRED.username) return showMessage('ชื่อผู้ใช้นี้สงวนไว้', false);
+      if (users.some(u => u.username === username)) return showMessage('ชื่อผู้ใช้ซ้ำ', false);
+      
+      users.push({ username, password: pass });
+      saveUsersToStorage();
+      showMessage('✅ สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ', true);
+      renderLoginForm();
+    }
+    
+    function logout() {
+      currentUser = null;
+      isAdmin = false;
+      renderAll();
+      renderWelcome();
+      showMessage('ออกจากระบบแล้ว', true);
+    }
+    
+    function renderWelcome() {
+      mainContent.innerHTML = `
+        <div style="text-align:center; padding:20px 0;">
+          <i class="fas fa-crown" style="font-size:4rem; color:#e5989b;"></i>
+          <h2 style="margin:20px 0 10px;">💘 ใครจะได้แต่งงานกับแกงส้ม?</h2>
+          <p style="color:#7a4a5a;">กรุณาเข้าสู่ระบบหรือสมัครสมาชิกเพื่อร่วมสนุก</p>
+          <div style="margin-top:30px;">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23ffb6c1'/%3E%3Ctext x='25' y='70' font-size='50' fill='%23b33'%3E🍚%3C/text%3E%3C/svg%3E" style="opacity:0.7;" alt="kangsom"/>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderGameOrAdmin() {
+      if (isAdmin) renderAdminPanel();
+      else renderGamePanel();
+    }
+    
+    function renderMainContent() {
+      if (!currentUser) {
+        renderWelcome();
+      } else {
+        renderGameOrAdmin();
+      }
+    }
+    
+    function renderGamePanel() {
+      mainContent.innerHTML = `
+        <div class="game-area">
+          <h2><i class="fas fa-dice"></i> ลุ้นคู่หมั้นของแกงส้ม 🎲</h2>
+          <div class="slot-machine">
+            <div class="result-name" id="spinResult">🤵‍♂️</div>
+            <div class="kangsom-heart">💑 กับ แกงส้ม 💑</div>
+          </div>
+          <button class="btn btn-primary" id="spinBtn" style="font-size:1.4rem; padding:16px 40px;">
+            <i class="fas fa-sync-alt"></i> สุ่มเลย!
+          </button>
+          <p style="margin-top:20px; font-size:0.9rem;">💡: สุ่ม ชื่อคนที่จะได้แต่งงานกับแกงส้ม</p>
+        </div>
+      `;
+      document.getElementById('spinBtn').addEventListener('click', ()=>{
+        const result = spinWedding();
+        document.getElementById('spinResult').textContent = result;
+      });
+    }
+    
+    function renderAdminPanel() {
+      // เรียงชื่อตามลำดับเริ่มต้น
+      const names = DEFAULT_NAMES;
+      let totalPercent = Array.from(percentMap.values()).reduce((a,b)=>a+b,0);
+      
+      let html = `
+        <div>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+            <i class="fas fa-sliders-h" style="font-size:2rem; color:#a8445e;"></i>
+            <h2 style="color:#a53f5a;">🎛️ ตั้งค่าเปอร์เซ็นต์ (แอดมิน)</h2>
+          </div>
+          <div class="admin-percent-grid" id="percentGrid"></div>
+          <div class="total-percent">
+            รวม: <span id="totalPercentDisplay">${totalPercent}</span>% 
+            ${totalPercent === 100 ? '✅' : '❌ ต้องรวมกัน 100%'}
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-primary" id="savePercentBtn"><i class="fas fa-save"></i> บันทึก</button>
+            <button class="btn btn-outline" id="resetDefaultBtn"><i class="fas fa-undo-alt"></i> คืนค่าเริ่มต้น</button>
+          </div>
+          <p style="margin-top:20px;">👑 แก้ไขเปอร์เซ็นต์การออกของแต่ละชื่อ</p>
+          <hr style="margin:25px 0; border:1px solid #ffdbd2;">
+          <button class="btn" id="previewGameBtn"><i class="fas fa-gamepad"></i> ดูหน้าเกม</button>
+        </div>
+      `;
+      mainContent.innerHTML = html;
+      
+      const grid = document.getElementById('percentGrid');
+      names.forEach(name => {
+        const val = percentMap.get(name) || 0;
+        const div = document.createElement('div');
+        div.className = 'percent-item';
+        div.innerHTML = `
+          <label>${name}</label>
+          <input type="number" min="0" max="100" step="0.1" value="${val}" data-name="${name}" class="percent-input">
+        `;
+        grid.appendChild(div);
+      });
+      
+      const updateTotal = () => {
+        let sum = 0;
+        document.querySelectorAll('.percent-input').forEach(inp => sum += parseFloat(inp.value) || 0);
+        document.getElementById('totalPercentDisplay').textContent = sum.toFixed(1);
+      };
+      document.querySelectorAll('.percent-input').forEach(i => i.addEventListener('input', updateTotal));
+      
+      document.getElementById('savePercentBtn').addEventListener('click', ()=>{
+        const inputs = document.querySelectorAll('.percent-input');
+        let newMap = new Map();
+        let sum = 0;
+        inputs.forEach(inp => {
+          let val = parseFloat(inp.value) || 0;
+          if (val < 0) val = 0;
+          const name = inp.dataset.name;
+          newMap.set(name, val);
+          sum += val;
+        });
+        if (Math.abs(sum - 100) > 0.01) {
+          showMessage(`❌ ผลรวมต้องเป็น 100% (ปัจจุบัน ${sum.toFixed(2)}%)`, false);
+          return;
+        }
+        percentMap = newMap;
+        savePercentsToStorage();
+        showMessage('✅ บันทึกเปอร์เซ็นต์สำเร็จ', true);
+        renderAdminPanel(); // refresh total
+      });
+      
+      document.getElementById('resetDefaultBtn').addEventListener('click', ()=>{
+        setDefaultPercents();
+        renderAdminPanel();
+        showMessage('↩️ คืนค่าเปอร์เซ็นต์เริ่มต้น', true);
+      });
+      
+      document.getElementById('previewGameBtn').addEventListener('click', ()=>{
+        renderGamePanel();
+      });
+    }
+    
+    // เริ่มต้น
+    initData();
+    renderAll();
+    
+    // Global access สำหรับ debug (optional)
+    window.debugReset = function() {
+      localStorage.clear();
+      location.reload();
+    };
+  })();
+</script>
+</body>
+</html>
